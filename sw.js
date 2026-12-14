@@ -1,6 +1,6 @@
 // Service worker do Treino 30: funciona offline depois da primeira visita.
 // Ao publicar uma versão nova do index.html, aumente o número em VERSION.
-const VERSION = 'treino30-v1';
+const VERSION = 'treino30-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
