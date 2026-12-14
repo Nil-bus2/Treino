@@ -143,7 +143,7 @@ td .act button{min-height:40px;padding:0 10px}
 </style>
 <main class="wrap">
   <div id="day"></div>
-  <p class="note">As ilustrações são esquemas simplificados para mostrar o caminho do movimento. Elas não substituem a correção de um profissional na academia. As marcações da semana recomeçam toda segunda-feira; o histórico de cargas fica guardado neste aparelho. Versão 4 (carga única por exercício, com edição e exclusão no Histórico).</p>
+  <p class="note">As ilustrações são esquemas simplificados para mostrar o caminho do movimento. Elas não substituem a correção de um profissional na academia. As marcações da semana recomeçam toda segunda-feira; o histórico de cargas fica guardado neste aparelho. Versão 5 (abdômen às segundas, quartas e sextas).</p>
 </main>
 
 <style>
@@ -256,6 +256,9 @@ const T={
  calfsit:{d:ln(28,68,54,68,5)+ln(40,70,40,92,3)+`<rect x="60" y="86" width="20" height="6" fill="var(--eq)"/>`,i:[],A:{h:[41,27],s:[40,36],e:[48,50],w:[58,58],p:[40,64],k:[60,62],a:[62,84],f:[72,86]},B:{h:[41,27],s:[40,36],e:[48,46],w:[58,52],p:[40,64],k:[60,56],a:[62,78],f:[72,86]}},
  plank:{i:[],A:{h:[22,66],s:[30,72],e:[30,84],w:[42,86],p:[60,74],k:[80,79],a:[98,84]},B:{h:[22,65],s:[30,71],e:[30,84],w:[42,86],p:[60,72],k:[80,78],a:[98,84]}},
  bulg:{d:bench(6,34,64),i:['db'],A:{h:[58,19],s:[56,28],e:[56,42],w:[56,56],p:[54,56],k:[68,74],a:[68,92],k2:[44,74],a2:[30,62]},B:{h:[58,35],s:[56,44],e:[56,58],w:[56,72],p:[52,72],k:[76,76],a:[68,92],k2:[40,86],a2:[30,62]}},
+ crunch:{d:`<rect x="12" y="89" width="90" height="3" rx="1.5" fill="var(--eq)"/>`,i:[],A:{h:[22,82],s:[31,85],e:[28,74],w:[21,77],p:[58,87],k:[72,70],a:[84,89]},B:{h:[33,70],s:[40,77],e:[36,66],w:[31,70],p:[58,87],k:[72,70],a:[84,89]}},
+ legraise:{d:`<rect x="10" y="89" width="96" height="3" rx="1.5" fill="var(--eq)"/>`,i:[],A:{h:[18,82],s:[27,85],e:[38,87],w:[48,87],p:[54,86],k:[75,86],a:[96,86]},B:{h:[18,82],s:[27,85],e:[38,87],w:[48,87],p:[54,86],k:[64,67],a:[73,48]}},
+ cablecrunch:{d:pole(44),i:['cab','bar'],c:[46,4],A:{h:[58,31],s:[56,40],e:[64,38],w:[60,28],p:[54,66],k:[54,90],a:[32,91]},B:{h:[84,62],s:[76,57],e:[78,70],w:[82,56],p:[54,66],k:[54,90],a:[32,91]}},
  hip:{d:bench(4,30,62),i:['bb'],A:{h:[23,56],s:[30,60],e:[40,70],w:[48,78],p:[48,82],k:[66,68],a:[74,92]},B:{h:[22,53],s:[30,58],e:[40,62],w:[52,60],p:[52,62],k:[70,62],a:[74,92]}}
 };
 
@@ -319,14 +322,15 @@ function draw(f,u){
 
 const E=(nome,k,series,desc,dicas)=>({nome,k,series,desc,dicas});
 const DAYS=[
- {id:'seg',d:'Seg',t:'A · Empurrar',g:'Peito, ombros e tríceps',ex:[
+ {id:'seg',d:'Seg',t:'A · Empurrar',g:'Peito, ombros, tríceps e abdômen',ex:[
   E('Supino reto com barra','supino','4 x 6–10','2–3 min',['Escápulas retraídas e pés firmes no chão','Desça a barra até a linha do mamilo, cotovelos a ~45°']),
   E('Supino inclinado com halteres','incl','3 x 8–12','2 min',['Banco a 30–45°','Desça até sentir o alongamento do peito, sem bater os halteres']),
   E('Desenvolvimento com halteres sentado','desen','3 x 8–12','2 min',['Costas apoiadas e abdômen firme','Suba até quase estender, sem travar os cotovelos']),
   E('Elevação lateral','lateral','3 x 12–15','60–90 s',['Cotovelos levemente flexionados','Suba até a altura dos ombros, sem dar impulso']),
   E('Crossover na polia','cross','2 x 12–15','60–90 s',['Tronco levemente inclinado à frente','Feche as mãos à frente do peito e volte devagar']),
   E('Tríceps na polia (corda)','pushdown','3 x 10–15','60–90 s',['Cotovelos colados ao corpo','Estenda tudo e abra a corda no final']),
-  E('Tríceps francês com halter','frances','2 x 10–12','60–90 s',['Cotovelos apontando para cima, sem abrir','Desça atrás da cabeça com controle'])]},
+  E('Tríceps francês com halter','frances','2 x 10–12','60–90 s',['Cotovelos apontando para cima, sem abrir','Desça atrás da cabeça com controle']),
+  E('Abdominal supra (crunch)','crunch','3 x 15–20','60 s',['Lombar apoiada no chão, queixo afastado do peito','Suba as escápulas contraindo o abdômen, sem puxar o pescoço com as mãos'])]},
  {id:'ter',d:'Ter',t:'B · Puxar',g:'Costas, bíceps e deltoide posterior',ex:[
   E('Barra fixa (ou puxada frontal)','pullup','4 x 6–10','2–3 min',['Comece da extensão completa','Leve o peito em direção à barra, sem balançar']),
   E('Remada curvada com barra','rowbb','3 x 8–12','2 min',['Coluna neutra, tronco a ~45°','Puxe a barra até o umbigo, juntando as escápulas']),
@@ -334,14 +338,15 @@ const DAYS=[
   E('Face pull','facepull','3 x 12–15','60–90 s',['Polia na altura do rosto','Puxe a corda abrindo para os lados da cabeça']),
   E('Rosca direta com barra','curl','3 x 8–12','60–90 s',['Cotovelos fixos ao lado do corpo','Desça em 2–3 s, sem embalar com o tronco']),
   E('Rosca martelo','hammer','2 x 10–12','60–90 s',['Pegada neutra (palmas uma para a outra)','Suba sem girar o punho'])]},
- {id:'qua',d:'Qua',t:'C · Pernas',g:'Quadríceps, posteriores, glúteos, panturrilha e core',ex:[
+ {id:'qua',d:'Qua',t:'C · Pernas',g:'Quadríceps, posteriores, glúteos, panturrilha e abdômen',ex:[
   E('Agachamento livre','squat','4 x 6–10','2–3 min',['Pés na largura dos ombros, joelhos na linha dos pés','Desça até as coxas ficarem paralelas ao chão, coluna neutra']),
   E('Leg press 45°','legpress','3 x 10–12','2 min',['Lombar e quadril sempre colados no encosto','Não trave os joelhos no topo']),
   E('Stiff / levantamento romeno','rdl','3 x 8–10','2 min',['Joelhos levemente flexionados','Empurre o quadril para trás e desça a barra rente às pernas']),
   E('Mesa flexora','legcurl','3 x 10–12','90 s',['Quadril colado no banco','Suba o rolo até perto dos glúteos e desça devagar']),
   E('Cadeira extensora','legext','2 x 12–15','60–90 s',['Joelho alinhado com o eixo da máquina','Segure 1 s em cima']),
   E('Panturrilha em pé','calf','4 x 10–15','60 s',['Alongue bem embaixo','Suba até a ponta dos pés e segure 1 s']),
-  E('Prancha','plank','3 x 30–60 s','60 s',['Corpo em linha reta da cabeça aos pés','Contraia abdômen e glúteos, sem deixar o quadril cair'])]},
+  E('Prancha','plank','3 x 30–60 s','60 s',['Corpo em linha reta da cabeça aos pés','Contraia abdômen e glúteos, sem deixar o quadril cair']),
+  E('Elevação de pernas deitado','legraise','3 x 10–15','60 s',['Mãos ao lado do corpo ou sob o quadril, lombar colada no chão','Suba as pernas estendidas e desça devagar, sem encostar os pés no chão'])]},
  {id:'qui',d:'Qui',t:'A2 · Empurrar',g:'Peito, ombros e tríceps (variação)',ex:[
   E('Supino inclinado na máquina','incl','4 x 6–10','2–3 min',['Ajuste o banco para a pegada ficar na linha do peito','Empurre sem tirar as escápulas do encosto']),
   E('Supino reto com halteres','supino','3 x 8–12','2 min',['Halteres alinhados com o peito','Desça mais fundo do que com a barra, com controle']),
@@ -350,21 +355,21 @@ const DAYS=[
   E('Peck deck','peck','2 x 12–15','60–90 s',['Antebraços apoiados nas almofadas','Feche à frente do peito e abra devagar']),
   E('Tríceps na polia (corda)','pushdown','3 x 10–15','60–90 s',['Cotovelos colados ao corpo','Estenda tudo e abra a corda no final']),
   E('Mergulho no banco','dips','2 x 10–12','60–90 s',['Mãos na borda do banco, quadril perto dele','Desça até os cotovelos formarem ~90°'])]},
- {id:'sex',d:'Sex',t:'B2 · Puxar',g:'Costas, bíceps e deltoide posterior (variação)',ex:[
+ {id:'sex',d:'Sex',t:'B2 · Puxar',g:'Costas, bíceps, deltoide posterior e abdômen (variação)',ex:[
   E('Puxada fechada (pegada neutra)','pulldown','4 x 6–10','2–3 min',['Tronco levemente inclinado para trás','Puxe o triângulo até o alto do peito']),
   E('Remada unilateral com halter','rowdb','3 x 8–12','2 min',['Mão e joelho apoiados no banco, costas retas','Puxe o halter em direção ao quadril']),
   E('Remada baixa na polia','cablerow','3 x 10–12','90 s',['Tronco parado durante a puxada','Cotovelos rentes ao corpo até o abdômen']),
   E('Face pull','facepull','3 x 12–15','60–90 s',['Polia na altura do rosto','Puxe a corda abrindo para os lados da cabeça']),
   E('Rosca inclinada com halteres','inclcurl','3 x 8–12','60–90 s',['Banco a ~45°, braços pendurados para trás','Suba sem levar os cotovelos à frente']),
-  E('Rosca martelo','hammer','2 x 10–12','60–90 s',['Pegada neutra (palmas uma para a outra)','Suba sem girar o punho'])]},
- {id:'sab',d:'Sáb',t:'C2 · Pernas',g:'Quadríceps, posteriores, glúteos, panturrilha e core (variação)',ex:[
+  E('Rosca martelo','hammer','2 x 10–12','60–90 s',['Pegada neutra (palmas uma para a outra)','Suba sem girar o punho']),
+  E('Abdominal na polia ajoelhado','cablecrunch','3 x 12–15','60 s',['Corda junto à testa e quadril parado o tempo todo','Enrole o tronco levando os cotovelos em direção às coxas'])]},
+ {id:'sab',d:'Sáb',t:'C2 · Pernas',g:'Quadríceps, posteriores, glúteos e panturrilha (variação)',ex:[
   E('Afundo búlgaro com halteres','bulg','4 x 8–10 cada perna','2 min',['Pé de trás apoiado no banco','Desça reto até o joelho de trás quase tocar o chão']),
   E('Leg press 45°','legpress','3 x 10–12','2 min',['Lombar e quadril sempre colados no encosto','Não trave os joelhos no topo']),
   E('Elevação pélvica (hip thrust)','hip','3 x 8–12','2 min',['Escápulas apoiadas no banco, barra protegida no quadril','Suba até o tronco ficar alinhado e contraia os glúteos']),
   E('Mesa flexora','legcurl','3 x 10–12','90 s',['Quadril colado no banco','Suba o rolo até perto dos glúteos e desça devagar']),
   E('Cadeira extensora','legext','2 x 12–15','60–90 s',['Joelho alinhado com o eixo da máquina','Segure 1 s em cima']),
-  E('Panturrilha sentada','calfsit','4 x 12–15','60 s',['Almofada sobre a parte de baixo das coxas','Amplitude total, com pausa em cima']),
-  E('Prancha','plank','3 x 30–60 s','60 s',['Corpo em linha reta da cabeça aos pés','Contraia abdômen e glúteos, sem deixar o quadril cair'])]},
+  E('Panturrilha sentada','calfsit','4 x 12–15','60 s',['Almofada sobre a parte de baixo das coxas','Amplitude total, com pausa em cima'])]},
  {id:'dom',d:'Dom',t:'Descanso',g:'Recuperação',ex:[]}
 ];
 
@@ -404,7 +409,10 @@ const nS=s=>parseInt(s,10)||3;
 const wkKey=(()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return 'treino30:'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()})();
 let S={};try{S=JSON.parse(localStorage.getItem(wkKey))||{}}catch(e){S={}}
 const save=()=>{try{localStorage.setItem(wkKey,JSON.stringify(S))}catch(e){}};
-const dst=D=>{let s=S[D.id];if(!s||!s.i||s.i.length!==D.ex.length)s=S[D.id]={i:D.ex.map(e=>Array(nS(e.series)).fill(false))};return s};
+const dst=D=>{let s=S[D.id];if(!s||!s.i)s=S[D.id]={i:[]};
+  if(s.i.length>D.ex.length)s.i=s.i.slice(0,D.ex.length);
+  D.ex.forEach((e,k)=>{const n=nS(e.series);if(!Array.isArray(s.i[k]))s.i[k]=Array(n).fill(false);else if(s.i[k].length!==n)s.i[k]=Array.from({length:n},(_,j)=>!!s.i[k][j])});
+  return s};
 const isDone=D=>D.ex.length>0&&dst(D).i.every(a=>a.every(Boolean));
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 let cur=null,run=null,actx=null;
