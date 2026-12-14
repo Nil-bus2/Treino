@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino de hipertrofia 30 dias</title>
+<meta name="claude:search" content="Plano semanal de treino de hipertrofia em divisão Push/Pull/Legs, seis dias por semana, para um ciclo de 30 dias. Cada dia lista os exercícios com séries, repetições, descanso e dicas de técnica, ao lado de uma ilustração animada de boneco mostrando a execução. Parece uma ficha de academia interativa com abas por dia da semana e um quadro de progressão por semana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--card:light-dark(#f3f4f5,#1c1f22);--ink:light-dark(#15181b,#eef0f2);--mute:light-dark(#5b636b,#a3abb3);--line:light-dark(#d9dde1,#2c3136);--acc:#ff5a1f;--band:light-dark(#15181b,#0b0c0d);--eq:light-dark(#9aa3ab,#5d666e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:28px 0 0}
+header h1{font-size:clamp(34px,6vw,52px)}
+header p{color:#c3c9cf;margin:8px 0 20px;max-width:68ch}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+.tabs button{flex:none;font:600 15px/1.2 Barlow,sans-serif;color:#c3c9cf;background:#24282c;border:0;border-radius:10px 10px 0 0;padding:10px 16px;min-height:52px;cursor:pointer;text-align:left}
+.tabs button b{display:block;font:700 19px/1 "Barlow Condensed",sans-serif;color:#fff}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs button[aria-selected=true] b{color:var(--acc)}
+.tabs button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Treino de hipertrofia: 30 dias</h1>
+    <p>Push / Pull / Legs, 2 vezes por semana. Cada grupo muscular descansa pelo menos 48 h (na prática, 72 h). Perfil: 40 anos, 1,81 m, 85 kg.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+  </div>
+</header>
+
+<style>
+.dayhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:26px 0 14px}
+.dayhead h2{font-size:clamp(30px,4.5vw,42px)}
+.dayhead span{color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:14px;padding-bottom:30px}
+.ex{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;background:var(--card);border-radius:14px;padding:14px;align-items:center}
+.ex svg{width:100%;height:auto;background:var(--bg);border-radius:10px;display:block}
+.ex h3{font-size:24px}
+.ex .n{color:var(--acc);font:700 16px "Barlow Condensed",sans-serif;margin-right:6px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.meta span{background:var(--bg);border-radius:6px;padding:2px 8px;font-size:14px;font-weight:600}
+.meta span:first-child{background:var(--acc);color:#fff}
+.ex ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+@media(max-width:480px){.ex{grid-template-columns:minmax(0,1fr)}.ex svg{max-width:300px;margin:0 auto}}
+.rest{background:var(--card);border-radius:14px;padding:28px;margin-bottom:30px}
+.rest h3{font-size:30px;margin-bottom:8px}
+.note{font-size:13px;color:var(--mute);margin:0 0 30px}
+</style>
+<main class="wrap">
+  <div id="day"></div>
+  <p class="note">As ilustrações são esquemas simplificados para mostrar o caminho do movimento. Elas não substituem a correção de um profissional na academia.</p>
+</main>
+
+<style>
+.prog{background:var(--band);color:#fff;padding:36px 0 44px}
+.prog h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+.prog>div>p{color:#c3c9cf;margin:0 0 20px;max-width:70ch}
+.weeks{display:grid;gap:10px}
+.wk{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center}
+.wk b{font:700 20px "Barlow Condensed",sans-serif}
+.bar{background:#24282c;border-radius:8px;overflow:hidden}
+.bar i{display:block;background:var(--acc);color:#fff;font-style:normal;font-weight:600;font-size:14px;padding:8px 10px;white-space:normal}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:28px}
+.tips div{border-top:3px solid var(--acc);padding-top:10px}
+.tips h3{font-size:22px}
+.tips p{color:#c3c9cf;margin:4px 0 0;font-size:15px}
+</style>
+<section class="prog">
+  <div class="wrap">
+    <h2>Esforço sobe semana a semana</h2>
+    <p>Dupla progressão: quando completar o topo da faixa de repetições em todas as séries, aumente a carga em 2 a 5% na sessão seguinte. Depois dos 30 dias, faça 1 semana de deload (metade das séries, mesma carga).</p>
+    <div class="weeks">
+      <div class="wk"><b>Semana 1</b><div class="bar"><i style="width:55%">Pare 2–3 reps antes da falha · ajuste cargas e técnica</i></div></div>
+      <div class="wk"><b>Semana 2</b><div class="bar"><i style="width:72%">Pare 1–2 reps antes da falha · suba carga ou reps</i></div></div>
+      <div class="wk"><b>Semana 3</b><div class="bar"><i style="width:84%">Pare 1–2 reps antes da falha · continue progredindo</i></div></div>
+      <div class="wk"><b>Semana 4</b><div class="bar"><i style="width:100%">Última série de cada exercício perto da falha</i></div></div>
+    </div>
+    <div class="tips">
+      <div><h3>Descanso entre séries</h3><p>2–3 min nos compostos (supinos, agachamento, remadas). 60–90 s nos isolados.</p></div>
+      <div><h3>Cardio</h3><p>2–3 sessões de 20–30 min leve/moderado depois do treino, mais 8–10 mil passos por dia.</p></div>
+      <div><h3>Proteína</h3><p>Cerca de 140–185 g por dia (1,6–2,2 g/kg), com superávit leve de 200–300 kcal.</p></div>
+      <div><h3>Sono</h3><p>7 a 9 h por noite. Acompanhe cintura e fotos semanais, não só a balança.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const bench=(x1,x2,y)=>`<rect x="${x1}" y="${y}" width="${x2-x1}" height="5" rx="2" fill="var(--eq)"/><line x1="${x1+5}" y1="${y+5}" x2="${x1+5}" y2="92" stroke="var(--eq)" stroke-width="2.5"/><line x1="${x2-5}" y1="${y+5}" x2="${x2-5}" y2="92" stroke="var(--eq)" stroke-width="2.5"/>`;
+const ln=(x1,y1,x2,y2,w=4)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--eq)" stroke-width="${w}" stroke-linecap="round"/>`;
+const pole=x=>ln(x,2,x,92,3);
+
+// poses: h head, s shoulder, e elbow, w wrist, p hip, k knee, a ankle, f toe, k2/a2 second leg
+const T={
+ supino:{d:bench(14,72,76),i:['bb'],A:{h:[24,70],s:[32,72],e:[33,58],w:[34,44],p:[60,72],k:[76,64],a:[80,90]},B:{h:[24,70],s:[32,72],e:[22,80],w:[32,66],p:[60,72],k:[76,64],a:[80,90]}},
+ incl:{d:ln(50,80,28,42,5)+ln(50,80,66,80,5)+ln(56,82,56,92,3),i:['db'],A:{h:[30,42],s:[34,50],e:[40,38],w:[46,26],p:[50,76],k:[68,74],a:[72,92]},B:{h:[30,42],s:[34,50],e:[24,58],w:[34,48],p:[50,76],k:[68,74],a:[72,92]}},
+ desen:{d:ln(40,40,40,82,5)+ln(40,80,60,80,5)+ln(50,82,50,92,3),i:['db'],A:{h:[46,37],s:[46,46],e:[54,52],w:[52,40],p:[46,76],k:[64,74],a:[66,92]},B:{h:[46,37],s:[46,46],e:[50,32],w:[50,18],p:[46,76],k:[64,74],a:[66,92]}},
+ lateral:{m:1,i:['db'],A:{h:[60,22],s:[48,34],e:[46,48],w:[45,60],p:[54,60],k:[54,76],a:[52,92]},B:{h:[60,22],s:[48,34],e:[36,34],w:[24,33],p:[54,60],k:[54,76],a:[52,92]}},
+ cross:{m:1,d:pole(6),i:['cab'],c:[6,8],A:{h:[60,22],s:[48,34],e:[36,38],w:[24,44],p:[54,60],k:[54,76],a:[52,92]},B:{h:[60,22],s:[48,34],e:[46,46],w:[56,52],p:[54,60],k:[54,76],a:[52,92]}},
+ peck:{m:1,d:`<rect x="40" y="64" width="40" height="6" rx="2" fill="var(--eq)"/>`,i:[],A:{h:[60,28],s:[48,40],e:[34,40],w:[34,28],p:[54,66],k:[50,76],a:[50,92]},B:{h:[60,28],s:[48,40],e:[50,40],w:[56,28],p:[54,66],k:[50,76],a:[50,92]}},
+ pushdown:{d:pole(82),i:['cab','bar'],c:[80,4],A:{h:[58,25],s:[56,34],e:[54,48],w:[64,40],p:[52,60],k:[54,76],a:[52,92]},B:{h:[58,25],s:[56,34],e:[54,48],w:[58,62],p:[52,60],k:[54,76],a:[52,92]}},
+ frances:{i:['db'],A:{h:[56,25],s:[54,34],e:[58,20],w:[46,26],p:[52,60],k:[54,76],a:[52,92]},B:{h:[56,25],s:[54,34],e:[58,20],w:[60,6],p:[52,60],k:[54,76],a:[52,92]}},
+ dips:{d:bench(10,40,60),i:[],A:{h:[46,27],s:[44,36],e:[42,47],w:[40,58],p:[46,62],k:[66,66],a:[88,88]},B:{h:[48,41],s:[46,50],e:[30,48],w:[40,58],p:[48,74],k:[68,76],a:[88,88]}},
+ pulldown:{d:ln(38,80,60,80,5)+ln(48,82,48,92,3)+`<circle cx="66" cy="62" r="4" fill="var(--eq)"/>`+pole(30),i:['cab','bar'],c:[56,2],A:{h:[47,37],s:[46,46],e:[52,32],w:[56,18],p:[48,76],k:[64,70],a:[66,92]},B:{h:[47,37],s:[46,46],e:[38,56],w:[50,42],p:[48,76],k:[64,70],a:[66,92]}},
+ pullup:{d:ln(36,10,84,10,4)+ln(38,10,38,92,3)+ln(82,10,82,92,3),i:[],A:{h:[58,26],s:[55,34],e:[57,22],w:[58,10],p:[52,62],k:[56,78],a:[50,88]},B:{h:[59,6],s:[54,20],e:[46,20],w:[58,10],p:[50,48],k:[54,64],a:[48,76]}},
+ rowbb:{i:['bb'],A:{h:[78,40],s:[70,44],e:[70,58],w:[70,72],p:[42,56],k:[56,74],a:[54,92]},B:{h:[78,40],s:[70,44],e:[60,48],w:[66,60],p:[42,56],k:[56,74],a:[54,92]}},
+ rowdb:{d:bench(80,112,66),i:['db'],A:{h:[74,45],s:[66,48],e:[66,62],w:[66,76],p:[40,56],k:[50,74],a:[46,92]},B:{h:[74,45],s:[66,48],e:[56,50],w:[62,62],p:[40,56],k:[50,74],a:[46,92]}},
+ cablerow:{d:ln(24,82,50,82,5)+ln(78,68,78,90,4)+pole(106),i:['cab','bar'],c:[104,62],A:{h:[43,41],s:[42,50],e:[56,54],w:[70,58],p:[40,78],k:[60,64],a:[76,78]},B:{h:[43,41],s:[42,50],e:[30,60],w:[44,60],p:[40,78],k:[60,64],a:[76,78]}},
+ facepull:{d:pole(108),i:['cab'],c:[106,26],A:{h:[52,27],s:[50,36],e:[64,36],w:[78,32],p:[48,62],k:[50,78],a:[48,92]},B:{h:[52,27],s:[50,36],e:[42,28],w:[54,22],p:[48,62],k:[50,78],a:[48,92]}},
+ curl:{i:['bb'],A:{h:[54,25],s:[52,34],e:[52,48],w:[54,62],p:[50,62],k:[52,78],a:[50,92]},B:{h:[54,25],s:[52,34],e:[54,48],w:[62,36],p:[50,62],k:[52,78],a:[50,92]}},
+ hammer:{i:['db'],A:{h:[54,25],s:[52,34],e:[52,48],w:[54,62],p:[50,62],k:[52,78],a:[50,92]},B:{h:[54,25],s:[52,34],e:[54,48],w:[62,36],p:[50,62],k:[52,78],a:[50,92]}},
+ inclcurl:{d:ln(52,80,30,42,5)+ln(52,80,68,80,5)+ln(58,82,58,92,3),i:['db'],A:{h:[32,42],s:[36,50],e:[34,64],w:[33,78],p:[52,76],k:[70,74],a:[74,92]},B:{h:[32,42],s:[36,50],e:[34,64],w:[46,56],p:[52,76],k:[70,74],a:[74,92]}},
+ squat:{i:['bb'],A:{h:[56,19],s:[54,28],e:[44,36],w:[50,28],p:[52,56],k:[58,74],a:[56,92]},B:{h:[60,37],s:[56,46],e:[46,54],w:[52,46],p:[42,72],k:[72,78],a:[56,92]}},
+ hack:{d:ln(40,8,28,84,5)+ln(46,92,72,88,4),i:[],A:{h:[47,19],s:[46,28],e:[52,36],w:[50,26],p:[44,56],k:[54,74],a:[56,90]},B:{h:[44,37],s:[42,46],e:[50,52],w:[48,44],p:[36,70],k:[62,72],a:[56,90]}},
+ legpress:{d:ln(14,56,36,84,5)+ln(36,84,54,84,5)+ln(56,92,102,40,3),i:['plat'],A:{h:[19,48],s:[24,56],e:[34,70],w:[42,76],p:[40,78],k:[60,62],a:[78,46]},B:{h:[19,48],s:[24,56],e:[34,70],w:[42,76],p:[40,78],k:[48,56],a:[66,62]}},
+ rdl:{i:['bb'],A:{h:[56,19],s:[54,28],e:[55,42],w:[56,56],p:[52,56],k:[54,74],a:[54,92]},B:{h:[74,38],s:[66,42],e:[66,56],w:[66,70],p:[42,56],k:[57,74],a:[54,92]}},
+ legcurl:{d:bench(14,84,64),i:['roll'],A:{h:[22,56],s:[30,60],e:[24,68],w:[18,66],p:[56,60],k:[76,60],a:[96,60]},B:{h:[22,56],s:[30,60],e:[24,68],w:[18,66],p:[56,60],k:[76,60],a:[80,40]}},
+ legext:{d:ln(36,36,36,72,5)+ln(36,70,62,70,5)+ln(46,72,46,92,3),i:['roll'],A:{h:[41,29],s:[40,38],e:[44,52],w:[50,66],p:[42,66],k:[62,66],a:[64,88]},B:{h:[41,29],s:[40,38],e:[44,52],w:[50,66],p:[42,66],k:[62,66],a:[84,60]}},
+ calf:{d:`<rect x="56" y="88" width="20" height="4" fill="var(--eq)"/>`+ln(40,2,40,92,3),i:[],A:{h:[55,17],s:[54,26],e:[46,32],w:[50,24],p:[52,54],k:[53,72],a:[52,88],f:[62,88]},B:{h:[55,11],s:[54,20],e:[46,26],w:[50,18],p:[52,48],k:[53,66],a:[53,82],f:[62,88]}},
+ calfsit:{d:ln(28,68,54,68,5)+ln(40,70,40,92,3)+`<rect x="60" y="86" width="20" height="6" fill="var(--eq)"/>`,i:[],A:{h:[41,27],s:[40,36],e:[48,50],w:[58,58],p:[40,64],k:[60,62],a:[62,84],f:[72,86]},B:{h:[41,27],s:[40,36],e:[48,46],w:[58,52],p:[40,64],k:[60,56],a:[62,78],f:[72,86]}},
+ plank:{i:[],A:{h:[22,66],s:[30,72],e:[30,84],w:[42,86],p:[60,74],k:[80,79],a:[98,84]},B:{h:[22,65],s:[30,71],e:[30,84],w:[42,86],p:[60,72],k:[80,78],a:[98,84]}},
+ bulg:{d:bench(6,34,64),i:['db'],A:{h:[58,19],s:[56,28],e:[56,42],w:[56,56],p:[54,56],k:[68,74],a:[68,92],k2:[44,74],a2:[30,62]},B:{h:[58,35],s:[56,44],e:[56,58],w:[56,72],p:[52,72],k:[76,76],a:[68,92],k2:[40,86],a2:[30,62]}},
+ hip:{d:bench(4,30,62),i:['bb'],A:{h:[23,56],s:[30,60],e:[40,70],w:[48,78],p:[48,82],k:[66,68],a:[74,92]},B:{h:[22,53],s:[30,58],e:[40,62],w:[52,60],p:[52,62],k:[70,62],a:[74,92]}}
+};
+
+const X=(e,o)=>{for(const k in o)e.setAttribute(k,o[k]);return e};
+const mk=(g,tag,o)=>g.appendChild(X(document.createElementNS(NS,tag),o));
+const figs=[];
+function build(svg,key){
+  const t=T[key];svg.setAttribute('viewBox','0 0 120 100');
+  svg.innerHTML=`<line x1="0" y1="92.5" x2="120" y2="92.5" stroke="var(--line)" stroke-width="1.5"/>`+(t.d||'');
+  const st={stroke:'var(--ink)','stroke-width':4.2,'stroke-linecap':'round'};
+  const L=()=>mk(svg,'line',st);
+  const f={t,svg,parts:{}};
+  const P=f.parts;
+  P.items=t.i.map(it=>{
+    if(it==='cab')return [mk(svg,'line',{stroke:'var(--eq)','stroke-width':1.3}),t.m?mk(svg,'line',{stroke:'var(--eq)','stroke-width':1.3}):null];
+    return null});
+  const nl=t.m?14:9;P.l=[];for(let i=0;i<nl;i++)P.l.push(L());
+  if(t.A.k2){P.l2=[L(),L()]}
+  if(t.A.f){P.f=[L()];if(t.m)P.f.push(L())}
+  P.head=mk(svg,'circle',{r:6.5,fill:'var(--bg)',stroke:'var(--ink)','stroke-width':4});
+  P.load=t.i.filter(x=>x!=='cab').map(it=>[0,1].slice(0,t.m?2:1).map(()=>{
+    if(it==='bb')return mk(svg,'circle',{r:7,fill:'var(--acc)'});
+    if(it==='db')return mk(svg,'rect',{width:12,height:6,rx:2.5,fill:'var(--acc)'});
+    if(it==='bar')return mk(svg,'rect',{width:14,height:3.5,rx:1.5,fill:'var(--acc)'});
+    if(it==='roll')return mk(svg,'circle',{r:4.5,fill:'var(--acc)'});
+    if(it==='plat')return mk(svg,'line',{stroke:'var(--acc)','stroke-width':5,'stroke-linecap':'round'});
+  }).map(el=>({el,it})));
+  figs.push(f);draw(f,0);
+}
+const lerp=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+const set=(el,a,b)=>X(el,{x1:a[0],y1:a[1],x2:b[0],y2:b[1]});
+function draw(f,u){
+  const t=f.t,P=f.parts,q={};
+  for(const k in t.A)q[k]=lerp(t.A[k],t.B[k],u);
+  const mir=p=>[120-p[0],p[1]];
+  const l=P.l;
+  if(t.m){
+    const cx=60;
+    set(l[0],q.s,mir(q.s));set(l[1],q.p,mir(q.p));set(l[2],[cx,q.s[1]],[cx,q.p[1]]);set(l[3],[cx,q.s[1]],[cx,q.h[1]]);
+    set(l[4],q.s,q.e);set(l[5],q.e,q.w);set(l[6],mir(q.s),mir(q.e));set(l[7],mir(q.e),mir(q.w));
+    set(l[8],q.p,q.k);set(l[9],q.k,q.a);set(l[10],mir(q.p),mir(q.k));set(l[11],mir(q.k),mir(q.a));
+    set(l[12],q.p,q.p);set(l[13],q.p,q.p);
+    X(P.head,{cx:cx,cy:q.h[1]});
+  }else{
+    set(l[0],q.s,q.h);set(l[1],q.s,q.p);set(l[2],q.s,q.e);set(l[3],q.e,q.w);set(l[4],q.p,q.k);set(l[5],q.k,q.a);
+    for(let i=6;i<9;i++)set(l[i],q.p,q.p);
+    if(P.l2){set(P.l2[0],q.p,q.k2);set(P.l2[1],q.k2,q.a2)}
+    X(P.head,{cx:q.h[0],cy:q.h[1]});
+  }
+  if(P.f){set(P.f[0],q.a,q.f);if(P.f[1])set(P.f[1],mir(q.a),mir(q.f))}
+  t.i.forEach((it,j)=>{if(it==='cab'){const c=P.items[j];set(c[0],t.c,q.w);if(c[1])set(c[1],mir(t.c),mir(q.w))}});
+  P.load.forEach(arr=>arr.forEach(({el,it},n)=>{
+    const w=n?mir(q.w):q.w,a=n?mir(q.a):q.a;
+    if(it==='bb')X(el,{cx:w[0],cy:w[1]});
+    if(it==='db')X(el,{x:w[0]-6,y:w[1]-3});
+    if(it==='bar')X(el,{x:w[0]-7,y:w[1]-1.75});
+    if(it==='roll')X(el,{cx:a[0],cy:a[1]});
+    if(it==='plat'){const c=[a[0]+3,a[1]-3];X(el,{x1:c[0]-8,y1:c[1]-8,x2:c[0]+8,y2:c[1]+8})}
+  }));
+}
+
+const E=(nome,k,series,desc,dicas)=>({nome,k,series,desc,dicas});
+const DAYS=[
+ {id:'seg',d:'Seg',t:'A · Empurrar',g:'Peito, ombros e tríceps',ex:[
+  E('Supino reto com barra','supino','4 x 6–10','2–3 min',['Escápulas retraídas e pés firmes no chão','Desça a barra até a linha do mamilo, cotovelos a ~45°']),
+  E('Supino inclinado com halteres','incl','3 x 8–12','2 min',['Banco a 30–45°','Desça até sentir o alongamento do peito, sem bater os halteres']),
+  E('Desenvolvimento com halteres sentado','desen','3 x 8–12','2 min',['Costas apoiadas e abdômen firme','Suba até quase estender, sem travar os cotovelos']),
+  E('Elevação lateral','lateral','3 x 12–15','60–90 s',['Cotovelos levemente flexionados','Suba até a altura dos ombros, sem dar impulso']),
+  E('Crossover na polia','cross','2 x 12–15','60–90 s',['Tronco levemente inclinado à frente','Feche as mãos à frente do peito e volte devagar']),
+  E('Tríceps na polia (corda)','pushdown','3 x 10–15','60–90 s',['Cotovelos colados ao corpo','Estenda tudo e abra a corda no final']),
+  E('Tríceps francês com halter','frances','2 x 10–12','60–90 s',['Cotovelos apontando para cima, sem abrir','Desça atrás da cabeça com controle'])]},
+ {id:'ter',d:'Ter',t:'B · Puxar',g:'Costas, bíceps e deltoide posterior',ex:[
+  E('Barra fixa (ou puxada frontal)','pullup','4 x 6–10','2–3 min',['Comece da extensão completa','Leve o peito em direção à barra, sem balançar']),
+  E('Remada curvada com barra','rowbb','3 x 8–12','2 min',['Coluna neutra, tronco a ~45°','Puxe a barra até o umbigo, juntando as escápulas']),
+  E('Remada baixa na polia','cablerow','3 x 10–12','90 s',['Tronco parado durante a puxada','Cotovelos rentes ao corpo até o abdômen']),
+  E('Face pull','facepull','3 x 12–15','60–90 s',['Polia na altura do rosto','Puxe a corda abrindo para os lados da cabeça']),
+  E('Rosca direta com barra','curl','3 x 8–12','60–90 s',['Cotovelos fixos ao lado do corpo','Desça em 2–3 s, sem embalar com o tronco']),
+  E('Rosca martelo','hammer','2 x 10–12','60–90 s',['Pegada neutra (palmas uma para a outra)','Suba sem girar o punho'])]},
+ {id:'qua',d:'Qua',t:'C · Pernas',g:'Quadríceps, posteriores, glúteos, panturrilha e core',ex:[
+  E('Agachamento livre','squat','4 x 6–10','2–3 min',['Pés na largura dos ombros, joelhos na linha dos pés','Desça até as coxas ficarem paralelas ao chão, coluna neutra']),
+  E('Leg press 45°','legpress','3 x 10–12','2 min',['Lombar e quadril sempre colados no encosto','Não trave os joelhos no topo']),
+  E('Stiff / levantamento romeno','rdl','3 x 8–10','2 min',['Joelhos levemente flexionados','Empurre o quadril para trás e desça a barra rente às pernas']),
+  E('Mesa flexora','legcurl','3 x 10–12','90 s',['Quadril colado no banco','Suba o rolo até perto dos glúteos e desça devagar']),
+  E('Cadeira extensora','legext','2 x 12–15','60–90 s',['Joelho alinhado com o eixo da máquina','Segure 1 s em cima']),
+  E('Panturrilha em pé','calf','4 x 10–15','60 s',['Alongue bem embaixo','Suba até a ponta dos pés e segure 1 s']),
+  E('Prancha','plank','3 x 30–60 s','60 s',['Corpo em linha reta da cabeça aos pés','Contraia abdômen e glúteos, sem deixar o quadril cair'])]},
+ {id:'qui',d:'Qui',t:'A2 · Empurrar',g:'Peito, ombros e tríceps (variação)',ex:[
+  E('Supino inclinado na máquina','incl','4 x 6–10','2–3 min',['Ajuste o banco para a pegada ficar na linha do peito','Empurre sem tirar as escápulas do encosto']),
+  E('Supino reto com halteres','supino','3 x 8–12','2 min',['Halteres alinhados com o peito','Desça mais fundo do que com a barra, com controle']),
+  E('Desenvolvimento com halteres sentado','desen','3 x 8–12','2 min',['Costas apoiadas e abdômen firme','Suba até quase estender, sem travar os cotovelos']),
+  E('Elevação lateral','lateral','3 x 12–15','60–90 s',['Cotovelos levemente flexionados','Suba até a altura dos ombros, sem dar impulso']),
+  E('Peck deck','peck','2 x 12–15','60–90 s',['Antebraços apoiados nas almofadas','Feche à frente do peito e abra devagar']),
+  E('Tríceps na polia (corda)','pushdown','3 x 10–15','60–90 s',['Cotovelos colados ao corpo','Estenda tudo e abra a corda no final']),
+  E('Mergulho no banco','dips','2 x 10–12','60–90 s',['Mãos na borda do banco, quadril perto dele','Desça até os cotovelos formarem ~90°'])]},
+ {id:'sex',d:'Sex',t:'B2 · Puxar',g:'Costas, bíceps e deltoide posterior (variação)',ex:[
+  E('Puxada fechada (pegada neutra)','pulldown','4 x 6–10','2–3 min',['Tronco levemente inclinado para trás','Puxe o triângulo até o alto do peito']),
+  E('Remada unilateral com halter','rowdb','3 x 8–12','2 min',['Mão e joelho apoiados no banco, costas retas','Puxe o halter em direção ao quadril']),
+  E('Remada baixa na polia','cablerow','3 x 10–12','90 s',['Tronco parado durante a puxada','Cotovelos rentes ao corpo até o abdômen']),
+  E('Face pull','facepull','3 x 12–15','60–90 s',['Polia na altura do rosto','Puxe a corda abrindo para os lados da cabeça']),
+  E('Rosca inclinada com halteres','inclcurl','3 x 8–12','60–90 s',['Banco a ~45°, braços pendurados para trás','Suba sem levar os cotovelos à frente']),
+  E('Rosca martelo','hammer','2 x 10–12','60–90 s',['Pegada neutra (palmas uma para a outra)','Suba sem girar o punho'])]},
+ {id:'sab',d:'Sáb',t:'C2 · Pernas',g:'Quadríceps, posteriores, glúteos, panturrilha e core (variação)',ex:[
+  E('Afundo búlgaro com halteres','bulg','4 x 8–10 cada perna','2 min',['Pé de trás apoiado no banco','Desça reto até o joelho de trás quase tocar o chão']),
+  E('Leg press 45°','legpress','3 x 10–12','2 min',['Lombar e quadril sempre colados no encosto','Não trave os joelhos no topo']),
+  E('Elevação pélvica (hip thrust)','hip','3 x 8–12','2 min',['Escápulas apoiadas no banco, barra protegida no quadril','Suba até o tronco ficar alinhado e contraia os glúteos']),
+  E('Mesa flexora','legcurl','3 x 10–12','90 s',['Quadril colado no banco','Suba o rolo até perto dos glúteos e desça devagar']),
+  E('Cadeira extensora','legext','2 x 12–15','60–90 s',['Joelho alinhado com o eixo da máquina','Segure 1 s em cima']),
+  E('Panturrilha sentada','calfsit','4 x 12–15','60 s',['Almofada sobre a parte de baixo das coxas','Amplitude total, com pausa em cima']),
+  E('Prancha','plank','3 x 30–60 s','60 s',['Corpo em linha reta da cabeça aos pés','Contraia abdômen e glúteos, sem deixar o quadril cair'])]},
+ {id:'dom',d:'Dom',t:'Descanso',g:'Recuperação',ex:[]}
+];
+
+const tabs=document.getElementById('tabs'),day=document.getElementById('day');
+tabs.innerHTML=DAYS.map(x=>`<button role="tab" id="t-${x.id}" aria-selected="false"><b>${x.d}</b>${x.t}</button>`).join('');
+function show(id){
+  const D=DAYS.find(x=>x.id===id)||DAYS[0];
+  for(const b of tabs.children)b.setAttribute('aria-selected',b.id==='t-'+D.id);
+  figs.length=0;
+  day.innerHTML=`<div class="dayhead"><h2>${D.d} · ${D.t}</h2><span>${D.g}</span></div>`+(D.ex.length?
+   `<div class="list">${D.ex.map((e,i)=>`<article class="ex"><svg data-k="${e.k}" role="img" aria-label="Ilustração da execução: ${e.nome}"></svg><div><h3><span class="n">${i+1}</span>${e.nome}</h3><div class="meta"><span>${e.series}</span><span>Descanso ${e.desc}</span></div><ul>${e.dicas.map(d=>`<li>${d}</li>`).join('')}</ul></div></article>`).join('')}</div>`
+   :`<div class="rest"><h3>Dia de descanso</h3><p>Caminhada leve de 30–40 min, alongamento e boa noite de sono. A recuperação é quando o músculo cresce.</p></div>`);
+  day.querySelectorAll('svg[data-k]').forEach(s=>build(s,s.dataset.k));
+}
+tabs.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const id=b.id.slice(2);history.replaceState(null,'','#'+id);show(id)});
+tabs.addEventListener('keydown',ev=>{if(ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft')return;const bs=[...tabs.children];let i=bs.indexOf(document.activeElement);if(i<0)return;i=(i+(ev.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[i].focus();bs[i].click()});
+const wd=['dom','seg','ter','qua','qui','sex','sab'][new Date().getDay()];
+const start=()=>show((location.hash.slice(1))||wd);
+window.addEventListener('hashchange',start);start();
+
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+function loop(ts){
+  if(!still.matches){const u=(1-Math.cos(ts/2600*2*Math.PI))/2;for(const f of figs)draw(f,u)}
+  else for(const f of figs)draw(f,1);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
