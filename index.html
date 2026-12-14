@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Treino de hipertrofia 30 dias</title>
-<meta name="claude:search" content="Plano semanal de treino de hipertrofia em divisão Push/Pull/Legs, seis dias por semana, para um ciclo de 30 dias. Cada dia lista os exercícios com séries, repetições, descanso e dicas de técnica, ao lado de uma ilustração animada de boneco mostrando a execução. Parece uma ficha de academia interativa com abas por dia da semana e um quadro de progressão por semana.">
+<meta name="claude:search" content="Plano semanal de treino de hipertrofia em divisão Push/Pull/Legs, seis dias por semana, para um ciclo de 30 dias. Cada dia lista os exercícios com séries, repetições, descanso e dicas de técnica, ao lado de uma ilustração animada de boneco mostrando a execução. Cada série pode ser marcada como executada, um cronômetro com play conta o tempo de execução e o descanso entre séries, e ao concluir todos os exercícios do dia aparece uma animação de comemoração. Parece uma ficha de academia interativa com abas por dia e um quadro de progressão semanal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -55,10 +55,30 @@ header p{color:#c3c9cf;margin:8px 0 20px;max-width:68ch}
 .rest{background:var(--card);border-radius:14px;padding:28px;margin-bottom:30px}
 .rest h3{font-size:30px;margin-bottom:8px}
 .note{font-size:13px;color:var(--mute);margin:0 0 30px}
+.dprog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%;margin-top:6px}
+.dprog>div{flex:1 1 200px;height:10px;background:var(--card);border-radius:6px;overflow:hidden}
+#pbar{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+#pcnt{font-weight:600}
+.ghost{min-height:44px;background:none;border:2px solid var(--line);color:var(--ink);border-radius:10px;padding:0 14px;font:600 14px Barlow,sans-serif;cursor:pointer}
+.sets{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+.sets button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font:700 17px "Barlow Condensed",sans-serif;color:var(--mute);cursor:pointer;transition:transform .15s}
+.sets button.on{background:var(--acc);border-color:var(--acc);color:#fff;transform:scale(1.06)}
+.tm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tm .go{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font:600 15px Barlow,sans-serif;cursor:pointer}
+.tm .go:disabled{opacity:.45;cursor:default}
+.tm .stop{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-size:15px}
+.tm .clock{font:700 30px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.tm .ph{font-size:14px;color:var(--mute);flex-basis:100%}
+.tm.exec .clock{color:var(--acc)}.tm.rest .clock{color:#2f8fdc}
+.tm.exec .go{background:var(--acc);color:#fff}.tm.rest .go{background:#2f8fdc;color:#fff}
+.ex{transition:box-shadow .3s}
+.ex.done{box-shadow:inset 0 0 0 3px var(--acc)}
+.ex.done h3::after{content:" ✓";color:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 <main class="wrap">
   <div id="day"></div>
-  <p class="note">As ilustrações são esquemas simplificados para mostrar o caminho do movimento. Elas não substituem a correção de um profissional na academia.</p>
+  <p class="note">As ilustrações são esquemas simplificados para mostrar o caminho do movimento. Elas não substituem a correção de um profissional na academia. As séries marcadas ficam salvas neste navegador e recomeçam a cada semana.</p>
 </main>
 
 <style>
@@ -93,6 +113,35 @@ header p{color:#c3c9cf;margin:8px 0 20px;max-width:68ch}
     </div>
   </div>
 </section>
+
+<style>
+.win{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:rgba(8,10,12,.82);padding:20px}
+.win.show{display:grid}
+.win canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.box{position:relative;background:var(--band);color:#fff;border-radius:22px;padding:30px 26px;text-align:center;width:min(420px,100%);animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.box svg{width:110px;height:110px}
+.box .c{stroke-dasharray:290;stroke-dashoffset:290;animation:dr .8s .2s forwards}
+.box .k{stroke-dasharray:80;stroke-dashoffset:80;animation:dr .5s .9s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.box .c,.box .k{stroke-dashoffset:0}}
+.box h2{font-size:44px;margin:10px 0 2px}
+.box>p{color:#c3c9cf;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.stats b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--acc)}
+.stats span{font-size:13px;color:#c3c9cf}
+.box button{min-height:48px;padding:0 28px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer}
+</style>
+<div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="wint">
+  <canvas id="conf"></canvas>
+  <div class="box">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="50" cy="50" r="45" fill="none" stroke="#ff5a1f" stroke-width="7"/><path class="k" d="M30 52 L45 66 L71 37" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 id="wint">Treino concluído!</h2>
+    <p id="wsub"></p>
+    <div class="stats" id="wstats"></div>
+    <button id="wclose">Fechar</button>
+  </div>
+</div>
 
 <script>
 {
@@ -245,15 +294,135 @@ const DAYS=[
 
 const tabs=document.getElementById('tabs'),day=document.getElementById('day');
 tabs.innerHTML=DAYS.map(x=>`<button role="tab" id="t-${x.id}" aria-selected="false"><b>${x.d}</b>${x.t}</button>`).join('');
+
+// ---- marcações (salvas por semana neste navegador)
+const REST={'2–3 min':150,'2 min':120,'90 s':90,'60–90 s':75,'60 s':60};
+const nS=s=>parseInt(s,10)||3;
+const wkKey=(()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return 'treino30:'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()})();
+let S={};try{S=JSON.parse(localStorage.getItem(wkKey))||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(wkKey,JSON.stringify(S))}catch(e){}};
+const dst=D=>{let s=S[D.id];if(!s||!s.i||s.i.length!==D.ex.length)s=S[D.id]={i:D.ex.map(e=>Array(nS(e.series)).fill(false))};return s};
+const isDone=D=>D.ex.length>0&&dst(D).i.every(a=>a.every(Boolean));
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+let cur=null,run=null,actx=null;
+
+function markTabs(){DAYS.forEach(x=>{document.querySelector('#t-'+x.id+' b').textContent=x.d+(isDone(x)?' ✓':'')})}
+
 function show(id){
-  const D=DAYS.find(x=>x.id===id)||DAYS[0];
+  const D=DAYS.find(x=>x.id===id)||DAYS[0];cur=D;run=null;
   for(const b of tabs.children)b.setAttribute('aria-selected',b.id==='t-'+D.id);
   figs.length=0;
-  day.innerHTML=`<div class="dayhead"><h2>${D.d} · ${D.t}</h2><span>${D.g}</span></div>`+(D.ex.length?
-   `<div class="list">${D.ex.map((e,i)=>`<article class="ex"><svg data-k="${e.k}" role="img" aria-label="Ilustração da execução: ${e.nome}"></svg><div><h3><span class="n">${i+1}</span>${e.nome}</h3><div class="meta"><span>${e.series}</span><span>Descanso ${e.desc}</span></div><ul>${e.dicas.map(d=>`<li>${d}</li>`).join('')}</ul></div></article>`).join('')}</div>`
+  day.innerHTML=`<div class="dayhead"><h2>${D.d} · ${D.t}</h2><span>${D.g}</span>${D.ex.length?`<div class="dprog"><div><i id="pbar"></i></div><span id="pcnt"></span><button id="reset" class="ghost">Zerar marcações</button></div>`:''}</div>`+(D.ex.length?
+   `<div class="list">${D.ex.map((e,i)=>`<article class="ex" data-i="${i}"><svg data-k="${e.k}" role="img" aria-label="Ilustração da execução: ${e.nome}"></svg><div><h3><span class="n">${i+1}</span>${e.nome}</h3><div class="meta"><span>${e.series}</span><span>Descanso ${e.desc}</span></div><ul>${e.dicas.map(d=>`<li>${d}</li>`).join('')}</ul>
+   <div class="sets" role="group" aria-label="Séries executadas">${Array.from({length:nS(e.series)},(_,j)=>`<button data-s="${j}" aria-pressed="false" aria-label="Série ${j+1}">${j+1}</button>`).join('')}</div>
+   <div class="tm"><button class="go"></button><span class="clock" aria-live="off">00:00</span><button class="stop" hidden aria-label="Parar cronômetro">■</button><span class="ph"></span></div></div></article>`).join('')}</div>`
    :`<div class="rest"><h3>Dia de descanso</h3><p>Caminhada leve de 30–40 min, alongamento e boa noite de sono. A recuperação é quando o músculo cresce.</p></div>`);
   day.querySelectorAll('svg[data-k]').forEach(s=>build(s,s.dataset.k));
+  if(D.ex.length){D.ex.forEach((e,i)=>refresh(i));head()}
+  markTabs();
 }
+
+function head(){
+  const st=dst(cur).i,done=st.filter(a=>a.every(Boolean)).length,all=st.flat(),on=all.filter(Boolean).length;
+  document.getElementById('pbar').style.width=(on/all.length*100)+'%';
+  document.getElementById('pcnt').textContent=`${done} de ${st.length} exercícios · ${on}/${all.length} séries`;
+}
+
+function refresh(i){
+  const a=day.querySelector(`.ex[data-i="${i}"]`);if(!a)return;
+  const arr=dst(cur).i[i],done=arr.every(Boolean),r=run&&run.i===i?run:null,next=arr.indexOf(false);
+  a.querySelectorAll('.sets button').forEach((b,j)=>{b.classList.toggle('on',arr[j]);b.setAttribute('aria-pressed',arr[j])});
+  a.classList.toggle('done',done);
+  const tm=a.querySelector('.tm'),go=tm.querySelector('.go');
+  tm.className='tm'+(r?' '+r.ph:'');
+  go.disabled=done&&!r;
+  go.textContent=done&&!r?'Exercício concluído':!r?`▶ Iniciar série ${next+1}`:r.ph==='exec'?'✓ Série concluída':'⏭ Pular descanso';
+  tm.querySelector('.stop').hidden=!r;
+  tm.querySelector('.ph').textContent=r?(r.ph==='exec'?`Série ${next+1} de ${arr.length} · executando`:`Descanso · próxima: série ${next+1} de ${arr.length}`):(done?`${arr.length} séries feitas`:`Toque em Iniciar ao começar a série. Descanso de ${cur.ex[i].desc}.`);
+  if(!r)tm.querySelector('.clock').textContent=done?'✓':'00:00';
+  else paint();
+}
+
+function paint(){
+  if(!run)return;
+  const a=day.querySelector(`.ex[data-i="${run.i}"] .clock`);if(!a)return;
+  const el=(Date.now()-run.t0)/1000;
+  a.textContent=run.ph==='exec'?fmt(Math.floor(el)):fmt(run.len-el);
+}
+
+function audio(){
+  if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){actx=null}}
+  if(actx&&actx.state==='suspended')actx.resume().catch(()=>{});
+}
+function tone(f,t,d,v=.18){
+  if(!actx)return;
+  try{const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(actx.destination);
+  const s=actx.currentTime+t;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d+.05)}catch(e){}
+}
+const beep=()=>{[0,.25,.5].forEach(t=>tone(880,t,.18));try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}};
+const fanfare=()=>[523,659,784,1047].forEach((f,k)=>tone(f,k*.14,k===3?.7:.2,.2));
+
+setInterval(()=>{
+  if(!run)return;
+  if(run.ph==='rest'&&(Date.now()-run.t0)/1000>=run.len){beep();run={i:run.i,ph:'exec',t0:Date.now()};refresh(run.i);return}
+  paint();
+},250);
+
+function after(){
+  save();head();markTabs();
+  const s=dst(cur);
+  if(isDone(cur)){if(!s.shown){s.shown=true;s.end=Date.now();save();celebrate()}}
+  else if(s.shown){s.shown=false;save()}
+}
+
+day.addEventListener('click',ev=>{
+  if(ev.target.id==='reset'){delete S[cur.id];save();show(cur.id);return}
+  const a=ev.target.closest('.ex');if(!a)return;
+  const i=+a.dataset.i,st=dst(cur),arr=st.i[i];
+  const sb=ev.target.closest('.sets button');
+  if(sb){const j=+sb.dataset.s;arr[j]=!arr[j];if(run&&run.i===i&&arr.every(Boolean))run=null;refresh(i);after();return}
+  if(ev.target.closest('.stop')){run=null;refresh(i);return}
+  if(!ev.target.closest('.go'))return;
+  audio();
+  if(!st.start){st.start=Date.now();save()}
+  if(!run||run.i!==i){const old=run?run.i:null;run={i,ph:'exec',t0:Date.now()};if(old!==null)refresh(old)}
+  else if(run.ph==='exec'){
+    const n=arr.indexOf(false);if(n>=0)arr[n]=true;
+    run=arr.every(Boolean)?null:{i,ph:'rest',t0:Date.now(),len:REST[cur.ex[i].desc]||90};
+    refresh(i);after();return;
+  }
+  else run={i,ph:'exec',t0:Date.now()};
+  refresh(i);
+});
+
+// ---- comemoração
+const win=document.getElementById('win'),cv=document.getElementById('conf');
+function celebrate(){
+  const s=dst(cur),sets=s.i.flat().length,min=s.start&&s.end?Math.max(1,Math.round((s.end-s.start)/60000)):null;
+  document.getElementById('wsub').textContent=`${cur.d} · ${cur.t} · ${cur.g}`;
+  document.getElementById('wstats').innerHTML=`<div><b>${cur.ex.length}</b><span>exercícios</span></div><div><b>${sets}</b><span>séries</span></div><div><b>${min??'–'}</b><span>minutos</span></div>`;
+  const box=win.querySelector('.box');box.style.animation='none';void box.offsetWidth;box.style.animation='';
+  win.querySelectorAll('.c,.k').forEach(p=>{p.style.animation='none';void p.getBBox;p.getBoundingClientRect();p.style.animation=''});
+  win.classList.add('show');document.getElementById('wclose').focus();
+  audio();fanfare();
+  if(!still.matches)confetti();
+}
+function confetti(){
+  const ctx=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight;
+  const C=['#ff5a1f','#ffd23f','#2f8fdc','#ffffff','#3ccf91'];
+  const P=Array.from({length:160},()=>({x:W/2+(Math.random()-.5)*80,y:H*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*16-6,r:Math.random()*6,vr:(Math.random()-.5)*.4,w:6+Math.random()*6,c:C[Math.random()*C.length|0]}));
+  const t0=performance.now();
+  (function fr(t){
+    ctx.clearRect(0,0,W,H);
+    for(const p of P){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-3,p.w,6);ctx.restore()}
+    if(t-t0<4000&&win.classList.contains('show'))requestAnimationFrame(fr);else ctx.clearRect(0,0,W,H);
+  })(t0);
+}
+const closeWin=()=>{win.classList.remove('show')};
+document.getElementById('wclose').addEventListener('click',closeWin);
+win.addEventListener('click',ev=>{if(ev.target===win)closeWin()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeWin()});
+
 tabs.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const id=b.id.slice(2);history.replaceState(null,'','#'+id);show(id)});
 tabs.addEventListener('keydown',ev=>{if(ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft')return;const bs=[...tabs.children];let i=bs.indexOf(document.activeElement);if(i<0)return;i=(i+(ev.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[i].focus();bs[i].click()});
 const wd=['dom','seg','ter','qua','qui','sex','sab'][new Date().getDay()];
