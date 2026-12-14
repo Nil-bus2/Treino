@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Treino de hipertrofia 30 dias</title>
-<meta name="claude:search" content="Plano semanal de treino de hipertrofia em divisão Push/Pull/Legs, seis dias por semana, para um ciclo de 30 dias. Cada dia lista os exercícios com séries, repetições, descanso e dicas de técnica, ao lado de uma ilustração animada de boneco mostrando a execução. Cada série pode ser marcada como executada, um cronômetro com play conta o tempo de execução e o descanso entre séries, e ao concluir todos os exercícios do dia aparece uma animação de comemoração. Parece uma ficha de academia interativa com abas por dia e um quadro de progressão semanal. Também guarda a data e a carga de cada exercício e mostra um histórico com calendário de treinos e gráfico de evolução da carga.">
+<meta name="claude:search" content="Plano semanal de treino de hipertrofia em divisão Push/Pull/Legs, seis dias por semana, para um ciclo de 30 dias. Cada dia lista os exercícios com séries, repetições, descanso e dicas de técnica, ao lado de uma ilustração animada de boneco mostrando a execução. Cada série pode ser marcada como executada, um cronômetro com play conta o tempo de execução e o descanso entre séries, e ao concluir todos os exercícios do dia aparece uma animação de comemoração. Parece uma ficha de academia interativa com abas por dia e um quadro de progressão semanal. Também guarda a data das séries e a carga usada em cada exercício, que aparece como lembrete no treino seguinte, e mostra um histórico com calendário e gráfico de evolução da carga.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#15181b">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -73,6 +73,7 @@ header p{color:#c3c9cf;margin:8px 0 20px;max-width:68ch}
 #pcnt{font-weight:600}
 .ghost{min-height:44px;background:none;border:2px solid var(--line);color:var(--ink);border-radius:10px;padding:0 14px;font:600 14px Barlow,sans-serif;cursor:pointer}
 .sets{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+.gain{font-size:17px;margin:12px 0 0}.gain b{color:var(--acc)}
 .sets button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font:700 17px "Barlow Condensed",sans-serif;color:var(--mute);cursor:pointer;transition:transform .15s}
 .sets button.on{background:var(--acc);border-color:var(--acc);color:#fff;transform:scale(1.06)}
 .tm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -90,8 +91,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .kgrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
 .kgrow label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
 input,select,textarea{font:600 16px Barlow,sans-serif;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-.kgrow input{width:96px;min-height:44px;padding:0 10px}
-.kgrow .last{font-size:13px;color:var(--mute)}
+.kgrow input{width:100px;min-height:44px;padding:0 10px;font-size:18px}
+.kgrow .last{font-size:14px;color:var(--mute)}
+.kgrow .last b{color:var(--ink)}
+.kgrow .up{color:var(--acc);font-weight:600}
 .hsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:28px}
 .hsum div{background:var(--card);border-radius:14px;padding:16px}
 .hsum b{display:block;font:700 42px/1 "Barlow Condensed",sans-serif;color:var(--acc)}
@@ -122,7 +125,7 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 </style>
 <main class="wrap">
   <div id="day"></div>
-  <p class="note">As ilustrações são esquemas simplificados para mostrar o caminho do movimento. Elas não substituem a correção de um profissional na academia. As séries marcadas ficam salvas neste navegador e recomeçam a cada semana.</p>
+  <p class="note">As ilustrações são esquemas simplificados para mostrar o caminho do movimento. Elas não substituem a correção de um profissional na academia. As marcações da semana recomeçam toda segunda-feira; o histórico de cargas fica guardado neste aparelho. Versão 3 (carga única por exercício).</p>
 </main>
 
 <style>
@@ -350,10 +353,20 @@ const fmtD=d=>d.slice(8)+'/'+d.slice(5,7);
 const WD=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const wdOf=d=>WD[new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8)).getDay()];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// registro do dia: {s séries feitas, n previstas, d treino, kg carga usada}
 function rec(i){const e=cur.ex[i],t=today(),day=H[t]||(H[t]={});return day[e.nome]||(day[e.nome]={s:0,n:nS(e.series),d:cur.id,kg:null})}
-function tidy(t,name){const day=H[t];if(!day)return;const r=day[name];if(r&&!r.s&&r.kg==null)delete day[name];if(!Object.keys(day).length)delete H[t]}
-function logSet(i,delta){const r=rec(i);r.s=Math.max(0,Math.min(r.n,r.s+delta));r.d=cur.id;tidy(today(),cur.ex[i].nome);saveH()}
-function lastKg(name,before){for(const d of Object.keys(H).sort().reverse()){if(before&&d>=before)continue;const r=H[d][name];if(r&&r.kg!=null)return{d,kg:r.kg}}return null}
+// carga de um registro (aceita também registros antigos com carga por série)
+const kgOf=r=>{if(!r)return null;if(r.kg!=null)return +r.kg;const ss=(r.sets||[]).filter(x=>x&&x.kg!=null);return ss.length?Math.max(...ss.map(x=>x.kg)):null};
+function tidy(t,name){const day=H[t];if(!day)return;const r=day[name];if(r&&!r.s&&kgOf(r)==null)delete day[name];if(!Object.keys(day).length)delete H[t]}
+const numOr=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=0?n:null};
+const nf=v=>v==null?'–':(Math.round(v*10)/10).toLocaleString('pt-BR');
+function lastKg(name,before){for(const d of Object.keys(H).sort().reverse()){if(d>=before)continue;const k=kgOf(H[d][name]);if(k!=null)return{d,kg:k}}return null}
+function logSet(i,delta){
+  const r=rec(i),name=cur.ex[i].nome;r.s=Math.max(0,Math.min(r.n,r.s+delta));r.d=cur.id;
+  // ao marcar uma série sem ter mudado a carga, guarda a mesma carga da última vez
+  if(delta>0&&r.kg==null){const a=day.querySelector(`.ex[data-i="${i}"] [data-kg]`),v=a?numOr(a.value):null,p=lastKg(name,today());r.kg=v!=null?v:(p?p.kg:null)}
+  tidy(today(),name);saveH();
+}
 const ALLEX=[...new Set(DAYS.flatMap(D=>D.ex.map(e=>e.nome)))];
 
 // ---- marcações (salvas por semana neste navegador)
@@ -378,7 +391,7 @@ function show(id){
    `<div class="list">${D.ex.map((e,i)=>`<article class="ex" data-i="${i}"><svg data-k="${e.k}" role="img" aria-label="Ilustração da execução: ${e.nome}"></svg><div><h3><span class="n">${i+1}</span>${e.nome}</h3><div class="meta"><span>${e.series}</span><span>Descanso ${e.desc}</span></div><ul>${e.dicas.map(d=>`<li>${d}</li>`).join('')}</ul>
    <div class="sets" role="group" aria-label="Séries executadas">${Array.from({length:nS(e.series)},(_,j)=>`<button data-s="${j}" aria-pressed="false" aria-label="Série ${j+1}">${j+1}</button>`).join('')}</div>
    <div class="tm"><button class="go"></button><span class="clock" aria-live="off">00:00</span><button class="stop" hidden aria-label="Parar cronômetro">■</button><span class="ph"></span></div>
-   <div class="kgrow"><label>Carga de hoje <input type="number" inputmode="decimal" step="0.5" min="0" data-kg aria-label="Carga em kg: ${e.nome}"> kg</label><span class="last"></span></div></div></article>`).join('')}</div>`
+   <div class="kgrow"><label>Carga <input type="number" inputmode="decimal" step="0.5" min="0" data-kg aria-label="Carga usada em kg: ${e.nome}"> kg</label><span class="last"></span></div></div></article>`).join('')}</div>`
    :`<div class="rest"><h3>Dia de descanso</h3><p>Caminhada leve de 30–40 min, alongamento e boa noite de sono. A recuperação é quando o músculo cresce.</p></div>`);
   day.querySelectorAll('svg[data-k]').forEach(s=>build(s,s.dataset.k));
   if(D.ex.length){D.ex.forEach((e,i)=>{refresh(i);fillKg(i)});head()}
@@ -387,17 +400,20 @@ function show(id){
 
 function fillKg(i){
   const a=day.querySelector(`.ex[data-i="${i}"]`);if(!a)return;
-  const name=cur.ex[i].nome,t=today(),r=H[t]&&H[t][name],inp=a.querySelector('[data-kg]'),prev=lastKg(name,t);
-  inp.value=r&&r.kg!=null?r.kg:'';
-  inp.placeholder=prev?String(prev.kg):'';
-  a.querySelector('.last').textContent=prev?`Última: ${prev.kg} kg em ${fmtD(prev.d)}`:'Ainda sem carga registrada';
+  const name=cur.ex[i].nome,t=today(),r=H[t]&&H[t][name],k=kgOf(r),p=lastKg(name,t),inp=a.querySelector('[data-kg]');
+  // o campo já vem com a última carga usada, como lembrete
+  if(document.activeElement!==inp)inp.value=k!=null?k:(p?p.kg:'');
+  const el=a.querySelector('.last');
+  if(!p&&k==null){el.textContent='Anote a carga para lembrar no próximo treino.';return}
+  let h=p?`Última carga: <b>${nf(p.kg)} kg</b> em ${fmtD(p.d)}`:'Primeira carga registrada.';
+  if(p&&k!=null&&k!==p.kg)h+=` · <span class="up">${k>p.kg?'+':''}${nf(k-p.kg)} kg hoje</span>`;
+  el.innerHTML=h;
 }
 
 day.addEventListener('change',ev=>{
   const inp=ev.target.closest('[data-kg]');
   if(inp&&cur){
-    const i=+inp.closest('.ex').dataset.i,v=parseFloat(String(inp.value).replace(',','.'));
-    const r=rec(i);r.kg=isFinite(v)&&v>=0?v:null;tidy(today(),cur.ex[i].nome);saveH();fillKg(i);return;
+    const i=+inp.closest('.ex').dataset.i,r=rec(i);r.kg=numOr(inp.value);r.d=cur.id;tidy(today(),cur.ex[i].nome);saveH();fillKg(i);return;
   }
   if(ev.target.id==='evsel')drawEvo(ev.target.value);
 });
@@ -461,14 +477,14 @@ day.addEventListener('click',ev=>{
   const a=ev.target.closest('.ex');if(!a)return;
   const i=+a.dataset.i,st=dst(cur),arr=st.i[i];
   const sb=ev.target.closest('.sets button');
-  if(sb){const j=+sb.dataset.s;if(!st.start)st.start=Date.now();logSet(i,arr[j]?-1:1);arr[j]=!arr[j];if(run&&run.i===i&&arr.every(Boolean))run=null;refresh(i);after();return}
+  if(sb){const j=+sb.dataset.s;if(!st.start)st.start=Date.now();logSet(i,arr[j]?-1:1);arr[j]=!arr[j];fillKg(i);if(run&&run.i===i&&arr.every(Boolean))run=null;refresh(i);after();return}
   if(ev.target.closest('.stop')){run=null;refresh(i);return}
   if(!ev.target.closest('.go'))return;
   audio();
   if(!st.start){st.start=Date.now();save()}
   if(!run||run.i!==i){const old=run?run.i:null;run={i,ph:'exec',t0:Date.now()};if(old!==null)refresh(old)}
   else if(run.ph==='exec'){
-    const n=arr.indexOf(false);if(n>=0){arr[n]=true;logSet(i,1)}
+    const n=arr.indexOf(false);if(n>=0){arr[n]=true;logSet(i,1);fillKg(i)}
     run=arr.every(Boolean)?null:{i,ph:'rest',t0:Date.now(),len:REST[cur.ex[i].desc]||90};
     refresh(i);after();return;
   }
@@ -487,7 +503,7 @@ function showHist(){
   const last30=dates.filter(d=>d>=iso(d30)&&sum(d)>0).length;
   const totS=dates.reduce((a,d)=>a+sum(d),0);
   const trained=dates.filter(d=>sum(d)>0).length;
-  const withKg=ALLEX.filter(n=>dates.some(d=>H[d][n]&&H[d][n].kg!=null));
+  const withKg=ALLEX.filter(n=>dates.some(d=>kgOf(H[d][n])!=null));
   // calendário: 12 semanas até esta
   const st=new Date(now);st.setDate(st.getDate()-((st.getDay()+6)%7)-77);
   const t=today(),cells=[];
@@ -500,11 +516,12 @@ function showHist(){
   <section class="hsec"><h3>Frequência nas últimas 12 semanas</h3>
    <div class="heatw"><div class="dl"><span>Seg</span><span></span><span>Qua</span><span></span><span>Sex</span><span></span><span>Dom</span></div><div class="heat">${cells.join('')}</div></div>
    <div class="scale">Séries no dia: <i style="background:var(--card)"></i>0 <i class="l1" style="background:color-mix(in srgb,var(--acc) 35%,var(--card))"></i>1–8 <i style="background:color-mix(in srgb,var(--acc) 65%,var(--card))"></i>9–16 <i style="background:var(--acc)"></i>17+</div></section>
-  <section class="hsec evo"><h3>Evolução por exercício</h3>
+  <section class="hsec evo"><h3>Evolução da carga por exercício</h3>
    <select id="evsel" aria-label="Escolha o exercício">${ALLEX.map(n=>`<option${n===sel?' selected':''}>${esc(n)}</option>`).join('')}</select>
-   <svg id="chart" role="img" aria-label="Gráfico da carga ao longo do tempo"></svg>
+   <p class="gain" id="gain"></p>
+   <svg id="chart" role="img" aria-label="Gráfico da evolução ao longo do tempo"></svg>
    <div class="scroll"><table><thead><tr><th>Data</th><th>Dia</th><th>Séries</th><th>Carga</th></tr></thead><tbody id="evtab"></tbody></table></div></section>
-  <section class="hsec"><h3>Treinos realizados</h3>${dates.length?dates.slice().reverse().slice(0,60).map(d=>`<div class="logd"><h4>${fmtD(d)}/${d.slice(0,4)}<span>${wdOf(d)} · ${[...new Set(Object.values(H[d]).map(r=>{const D=DAYS.find(x=>x.id===r.d);return D?D.t:''}))].filter(Boolean).map(esc).join(' + ')}</span></h4><ul>${Object.entries(H[d]).map(([n,r])=>`<li>${esc(n)}: <b>${+r.s||0}/${+r.n||0}</b> séries${r.kg!=null?` · ${esc(r.kg)} kg`:''}</li>`).join('')}</ul></div>`).join(''):'<p>Nenhum treino registrado ainda. Marque as séries nas abas dos dias e elas aparecem aqui.</p>'}</section>
+  <section class="hsec"><h3>Treinos realizados</h3>${dates.length?dates.slice().reverse().slice(0,60).map(d=>`<div class="logd"><h4>${fmtD(d)}/${d.slice(0,4)}<span>${wdOf(d)} · ${[...new Set(Object.values(H[d]).map(r=>{const D=DAYS.find(x=>x.id===r.d);return D?D.t:''}))].filter(Boolean).map(esc).join(' + ')}</span></h4><ul>${Object.entries(H[d]).map(([n,r])=>`<li>${esc(n)}: <b>${+r.s||0}/${+r.n||0}</b> séries${kgOf(r)!=null?` · ${nf(kgOf(r))} kg`:''}</li>`).join('')}</ul></div>`).join(''):'<p>Nenhum treino registrado ainda. Marque as séries nas abas dos dias e elas aparecem aqui.</p>'}</section>
   <section class="hsec"><h3>Backup</h3><p>Os dados ficam só neste aparelho. Faça um backup para levar o histórico a outro celular ou computador.</p>
    <div class="bk"><button class="ghost" id="bkcopy">Copiar backup</button><button class="ghost" id="bkdl">Baixar backup</button><button class="ghost" id="bkimp">Restaurar backup</button></div>
    <textarea id="bktxt" hidden aria-label="Texto do backup"></textarea><div class="bk"><button class="ghost" id="bkapply" hidden>Aplicar backup colado</button></div><div id="bkmsg" role="status"></div></section>`;
@@ -514,14 +531,20 @@ function showHist(){
 function drawEvo(name){
   evoName=name;
   const rows=Object.keys(H).sort().filter(d=>H[d][name]);
-  document.getElementById('evtab').innerHTML=rows.length?rows.slice().reverse().map(d=>{const r=H[d][name];return `<tr><td>${fmtD(d)}/${d.slice(2,4)}</td><td>${wdOf(d)}</td><td>${+r.s||0}/${+r.n||0}</td><td>${r.kg!=null?esc(r.kg)+' kg':'–'}</td></tr>`}).join(''):'<tr><td colspan="4">Sem registros deste exercício.</td></tr>';
+  document.getElementById('evtab').innerHTML=rows.length?rows.slice().reverse().map(d=>{const r=H[d][name],k=kgOf(r);return `<tr><td>${fmtD(d)}/${d.slice(2,4)}</td><td>${wdOf(d)}</td><td>${+r.s||0}/${+r.n||0}</td><td>${k!=null?nf(k)+' kg':'–'}</td></tr>`}).join(''):'<tr><td colspan="4">Sem registros deste exercício.</td></tr>';
   paintChart();
 }
+function evoPts(){return Object.keys(H).sort().filter(d=>H[d][evoName]).map(d=>({d,v:kgOf(H[d][evoName]),x:new Date(d+'T12:00').getTime()})).filter(p=>p.v!=null)}
 function paintChart(){
   const svg=document.getElementById('chart');if(!svg)return;
-  const W=svg.clientWidth||600,Hh=230,L=46,R=18,T=26,B=34;
+  const W=svg.clientWidth||600,Hh=230,L=52,R=18,T=26,B=34;
   svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
-  const pts=Object.keys(H).sort().filter(d=>H[d][evoName]&&H[d][evoName].kg!=null).map(d=>({d,v:+H[d][evoName].kg,x:new Date(d+'T12:00').getTime()}));
+  const pts=evoPts(),g0=document.getElementById('gain');
+  if(g0){
+    if(pts.length>1){const a=pts[0],b=pts[pts.length-1],dv=b.v-a.v,pc=a.v?dv/a.v*100:0,best=Math.max(...pts.map(p=>p.v));
+      g0.innerHTML=`Carga: ${nf(a.v)} → ${nf(b.v)} kg desde ${fmtD(a.d)} · <b>${dv>=0?'+':''}${nf(dv)} kg (${dv>=0?'+':''}${nf(pc)}%)</b> · recorde ${nf(best)} kg`}
+    else g0.textContent=pts.length?'Registre mais um treino deste exercício para ver o aumento.':'';
+  }
   if(!pts.length){svg.innerHTML=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" fill="var(--mute)" font-size="15">Registre a carga deste exercício para ver o gráfico.</text>`;return}
   let lo=Math.min(...pts.map(p=>p.v)),hi=Math.max(...pts.map(p=>p.v));if(hi-lo<4){lo-=2;hi+=2}
   const pad=(hi-lo)*.12;lo=Math.max(0,lo-pad);hi+=pad;
@@ -532,9 +555,9 @@ function paintChart(){
   const lab=[pts[0],pts[pts.length-1]];if(pts.length>2)lab.splice(1,0,pts[pts.length>>1]);
   [...new Set(lab)].forEach((p,k,a)=>{g+=`<text x="${X(p)}" y="${Hh-10}" text-anchor="${a.length>1&&k===0?'start':a.length>1&&k===a.length-1?'end':'middle'}" font-size="13" fill="var(--mute)">${fmtD(p.d)}</text>`});
   g+=`<polyline points="${pts.map(p=>X(p)+','+Y(p.v)).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/>`;
-  g+=pts.map(p=>`<circle cx="${X(p)}" cy="${Y(p.v)}" r="4.5" fill="var(--acc)"><title>${fmtD(p.d)}: ${p.v} kg</title></circle>`).join('');
+  g+=pts.map(p=>`<circle cx="${X(p)}" cy="${Y(p.v)}" r="4.5" fill="var(--acc)"><title>${fmtD(p.d)}: ${nf(p.v)} kg</title></circle>`).join('');
   const lp=pts[pts.length-1],dv=pts.length>1?lp.v-pts[0].v:0;
-  g+=`<text x="${Math.min(X(lp),W-R)}" y="${Y(lp.v)-10}" text-anchor="end" font-size="14" font-weight="600" fill="var(--ink)">${lp.v} kg${pts.length>1?` (${dv>=0?'+':''}${Math.round(dv*10)/10})`:''}</text>`;
+  g+=`<text x="${Math.min(X(lp),W-R)}" y="${Y(lp.v)-10}" text-anchor="end" font-size="14" font-weight="600" fill="var(--ink)">${nf(lp.v)} kg${pts.length>1?` (${dv>=0?'+':''}${nf(dv)})`:''}</text>`;
   svg.innerHTML=g;
 }
 function dump(){const o={};try{for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);if(key&&key.startsWith('treino30:'))o[key]=localStorage.getItem(key)}}catch(e){}return JSON.stringify(o)}
