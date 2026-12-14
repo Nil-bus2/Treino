@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Treino de hipertrofia 30 dias</title>
-<meta name="claude:search" content="Plano semanal de treino de hipertrofia em divisão Push/Pull/Legs, seis dias por semana, para um ciclo de 30 dias. Cada dia lista os exercícios com séries, repetições, descanso e dicas de técnica, ao lado de uma ilustração animada de boneco mostrando a execução. Cada série pode ser marcada como executada, um cronômetro com play conta o tempo de execução e o descanso entre séries, e ao concluir todos os exercícios do dia aparece uma animação de comemoração. Parece uma ficha de academia interativa com abas por dia e um quadro de progressão semanal. Também guarda a data das séries e a carga usada em cada exercício, que aparece como lembrete no treino seguinte, e mostra um histórico com calendário e gráfico de evolução da carga.">
+<meta name="claude:search" content="Plano semanal de treino de hipertrofia em divisão Push/Pull/Legs, seis dias por semana, para um ciclo de 30 dias. Cada dia lista os exercícios com séries, repetições, descanso e dicas de técnica, ao lado de uma ilustração animada de boneco mostrando a execução. Cada série pode ser marcada como executada, um cronômetro com play conta o tempo de execução e o descanso entre séries, e ao concluir todos os exercícios do dia aparece uma animação de comemoração. Parece uma ficha de academia interativa com abas por dia e um quadro de progressão semanal. Também guarda a data das séries e a carga usada em cada exercício, que aparece como lembrete no treino seguinte, e mostra um histórico com calendário e gráfico de evolução da carga, onde cada registro pode ser editado ou excluído.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#15181b">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -122,10 +122,28 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .bk{display:flex;gap:8px;flex-wrap:wrap}
 #bktxt{width:100%;min-height:120px;margin-top:10px;padding:10px;font:14px/1.4 ui-monospace,monospace}
 #bkmsg{font-size:14px;color:var(--mute);margin-top:6px}
+.logd ul{list-style:none;padding:0}
+.logd li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:6px 0;border-top:1px solid var(--line)}
+.logd h4{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.logd h4 .act{margin-left:auto}
+.act{display:inline-flex;gap:6px}
+.act button{min-height:44px;padding:0 12px;border-radius:9px;border:2px solid var(--line);background:none;color:var(--ink);font:600 14px Barlow,sans-serif;cursor:pointer}
+.act button.dl{color:#d93b2b}
+td .act button{min-height:40px;padding:0 10px}
+.sheet{position:fixed;inset:0;z-index:25;background:rgba(8,10,12,.6);display:grid;align-items:end;justify-items:center;padding:16px}
+.sheet[hidden]{display:none}
+.shbox{background:var(--bg);color:var(--ink);border-radius:18px;padding:22px;width:min(480px,100%);animation:pop .3s ease-out}
+.shbox h3{font-size:28px}.shbox>p{color:var(--mute);margin:4px 0 0}
+.shf{display:grid;gap:12px;margin:16px 0}
+.shf label{display:flex;align-items:center;gap:8px;font-weight:600}
+.shf input{width:100px;min-height:44px;padding:0 10px}
+.pri{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
+.dang{border-color:#d93b2b;color:#d93b2b}.dang.arm{background:#d93b2b;color:#fff}
+#shMsg{font-size:14px;color:#d93b2b;margin:10px 0 0;min-height:1em}
 </style>
 <main class="wrap">
   <div id="day"></div>
-  <p class="note">As ilustrações são esquemas simplificados para mostrar o caminho do movimento. Elas não substituem a correção de um profissional na academia. As marcações da semana recomeçam toda segunda-feira; o histórico de cargas fica guardado neste aparelho. Versão 3 (carga única por exercício).</p>
+  <p class="note">As ilustrações são esquemas simplificados para mostrar o caminho do movimento. Elas não substituem a correção de um profissional na academia. As marcações da semana recomeçam toda segunda-feira; o histórico de cargas fica guardado neste aparelho. Versão 4 (carga única por exercício, com edição e exclusão no Histórico).</p>
 </main>
 
 <style>
@@ -179,6 +197,17 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .stats span{font-size:13px;color:#c3c9cf}
 .box button{min-height:48px;padding:0 28px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer}
 </style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden>
+  <div class="shbox">
+    <h3 id="shT"></h3><p id="shSub"></p>
+    <div class="shf" id="shF">
+      <label>Carga <input id="shKg" type="number" inputmode="decimal" step="0.5" min="0"> kg</label>
+      <label>Séries feitas <input id="shS" type="number" inputmode="numeric" step="1" min="0"> de <span id="shN"></span></label>
+    </div>
+    <div class="bk"><button class="pri" id="shSave">Salvar</button><button class="ghost dang" id="shDel">Excluir registro</button><button class="ghost" id="shCancel">Cancelar</button></div>
+    <p id="shMsg" role="status"></p>
+  </div>
+</div>
 <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="wint">
   <canvas id="conf"></canvas>
   <div class="box">
@@ -510,7 +539,7 @@ function showHist(){
   for(let k=0;k<84;k++){const c=new Date(st);c.setDate(st.getDate()+k);const d=iso(c),s=H[d]?sum(d):0;
     const l=s===0?'':s<=8?'l1':s<=16?'l2':'l3';
     cells.push(`<i class="${l}${d>t?' fu':''}${d===t?' td':''}" title="${fmtD(d)}: ${s} séries"></i>`)}
-  const sel=withKg[0]||ALLEX[0];
+  const sel=evoName&&ALLEX.includes(evoName)?evoName:(withKg[0]||ALLEX[0]);
   day.innerHTML=`<div class="dayhead"><h2>Histórico e evolução</h2><span>Cada série marcada fica registrada com a data em que foi feita.</span></div>
   <div class="hsum"><div><b>${trained}</b><span>dias treinados no total</span></div><div><b>${last30}</b><span>dias nos últimos 30</span></div><div><b>${totS}</b><span>séries registradas</span></div><div><b>${withKg.length}</b><span>exercícios com carga</span></div></div>
   <section class="hsec"><h3>Frequência nas últimas 12 semanas</h3>
@@ -520,8 +549,8 @@ function showHist(){
    <select id="evsel" aria-label="Escolha o exercício">${ALLEX.map(n=>`<option${n===sel?' selected':''}>${esc(n)}</option>`).join('')}</select>
    <p class="gain" id="gain"></p>
    <svg id="chart" role="img" aria-label="Gráfico da evolução ao longo do tempo"></svg>
-   <div class="scroll"><table><thead><tr><th>Data</th><th>Dia</th><th>Séries</th><th>Carga</th></tr></thead><tbody id="evtab"></tbody></table></div></section>
-  <section class="hsec"><h3>Treinos realizados</h3>${dates.length?dates.slice().reverse().slice(0,60).map(d=>`<div class="logd"><h4>${fmtD(d)}/${d.slice(0,4)}<span>${wdOf(d)} · ${[...new Set(Object.values(H[d]).map(r=>{const D=DAYS.find(x=>x.id===r.d);return D?D.t:''}))].filter(Boolean).map(esc).join(' + ')}</span></h4><ul>${Object.entries(H[d]).map(([n,r])=>`<li>${esc(n)}: <b>${+r.s||0}/${+r.n||0}</b> séries${kgOf(r)!=null?` · ${nf(kgOf(r))} kg`:''}</li>`).join('')}</ul></div>`).join(''):'<p>Nenhum treino registrado ainda. Marque as séries nas abas dos dias e elas aparecem aqui.</p>'}</section>
+   <div class="scroll"><table><thead><tr><th>Data</th><th>Dia</th><th>Séries</th><th>Carga</th><th></th></tr></thead><tbody id="evtab"></tbody></table></div></section>
+  <section class="hsec"><h3>Treinos realizados</h3>${dates.length?dates.slice().reverse().slice(0,60).map(d=>`<div class="logd"><h4>${fmtD(d)}/${d.slice(0,4)}<span>${wdOf(d)} · ${[...new Set(Object.values(H[d]).map(r=>{const D=DAYS.find(x=>x.id===r.d);return D?D.t:''}))].filter(Boolean).map(esc).join(' + ')}</span><span class="act"><button class="dl" data-act="delday" data-d="${d}">Excluir dia</button></span></h4><ul>${Object.entries(H[d]).map(([n,r])=>`<li><span>${esc(n)}: <b>${+r.s||0}/${+r.n||0}</b> séries${kgOf(r)!=null?` · ${nf(kgOf(r))} kg`:''}</span><span class="act"><button data-act="edit" data-d="${d}" data-n="${esc(n)}">Editar</button><button class="dl" data-act="del" data-d="${d}" data-n="${esc(n)}">Excluir</button></span></li>`).join('')}</ul></div>`).join(''):'<p>Nenhum treino registrado ainda. Marque as séries nas abas dos dias e elas aparecem aqui.</p>'}</section>
   <section class="hsec"><h3>Backup</h3><p>Os dados ficam só neste aparelho. Faça um backup para levar o histórico a outro celular ou computador.</p>
    <div class="bk"><button class="ghost" id="bkcopy">Copiar backup</button><button class="ghost" id="bkdl">Baixar backup</button><button class="ghost" id="bkimp">Restaurar backup</button></div>
    <textarea id="bktxt" hidden aria-label="Texto do backup"></textarea><div class="bk"><button class="ghost" id="bkapply" hidden>Aplicar backup colado</button></div><div id="bkmsg" role="status"></div></section>`;
@@ -531,7 +560,7 @@ function showHist(){
 function drawEvo(name){
   evoName=name;
   const rows=Object.keys(H).sort().filter(d=>H[d][name]);
-  document.getElementById('evtab').innerHTML=rows.length?rows.slice().reverse().map(d=>{const r=H[d][name],k=kgOf(r);return `<tr><td>${fmtD(d)}/${d.slice(2,4)}</td><td>${wdOf(d)}</td><td>${+r.s||0}/${+r.n||0}</td><td>${k!=null?nf(k)+' kg':'–'}</td></tr>`}).join(''):'<tr><td colspan="4">Sem registros deste exercício.</td></tr>';
+  document.getElementById('evtab').innerHTML=rows.length?rows.slice().reverse().map(d=>{const r=H[d][name],k=kgOf(r);return `<tr><td>${fmtD(d)}/${d.slice(2,4)}</td><td>${wdOf(d)}</td><td>${+r.s||0}/${+r.n||0}</td><td>${k!=null?nf(k)+' kg':'–'}</td><td><span class="act"><button data-act="edit" data-d="${d}" data-n="${esc(name)}">Editar</button><button class="dl" data-act="del" data-d="${d}" data-n="${esc(name)}">Excluir</button></span></td></tr>`}).join(''):'<tr><td colspan="5">Sem registros deste exercício.</td></tr>';
   paintChart();
 }
 function evoPts(){return Object.keys(H).sort().filter(d=>H[d][evoName]).map(d=>({d,v:kgOf(H[d][evoName]),x:new Date(d+'T12:00').getTime()})).filter(p=>p.v!=null)}
@@ -562,6 +591,8 @@ function paintChart(){
 }
 function dump(){const o={};try{for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);if(key&&key.startsWith('treino30:'))o[key]=localStorage.getItem(key)}}catch(e){}return JSON.stringify(o)}
 function histClick(ev){
+  const ab=ev.target.closest('[data-act]');
+  if(ab){openSheet(ab.dataset.act,ab.dataset.d,ab.dataset.n);return}
   const id=ev.target.id,msg=document.getElementById('bkmsg'),ta=document.getElementById('bktxt');
   if(id==='bkcopy'){const txt=dump();navigator.clipboard.writeText(txt).then(()=>{msg.textContent='Backup copiado. Cole num lugar seguro (e-mail, notas).'}).catch(()=>{ta.hidden=false;ta.value=txt;ta.select();msg.textContent='Não deu para copiar automaticamente: copie o texto acima.'})}
   if(id==='bkdl'){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([dump()],{type:'application/json'}));a.download='treino30-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();msg.textContent='Arquivo de backup gerado.'}catch(e){msg.textContent='Este navegador bloqueou o download. Use Copiar backup.'}}
@@ -575,6 +606,58 @@ function histClick(ev){
     }catch(e){msg.textContent='Esse texto não é um backup válido deste app.'}
   }
 }
+
+// ---- editar / excluir registros
+const weekStart=(()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)})();
+const sheet=document.getElementById('sheet'),$=id=>document.getElementById(id);
+let sh=null;
+// se o registro é desta semana, ajusta também as séries marcadas na aba do dia
+function syncWeek(d,name,sDone,did){
+  if(d<weekStart||d>today())return;
+  const D=DAYS.find(x=>x.id===did);if(!D)return;
+  const idx=D.ex.findIndex(e=>e.nome===name);if(idx<0)return;
+  const st=dst(D),arr=st.i[idx];arr.forEach((_,k)=>arr[k]=k<sDone);st.shown=isDone(D);save();
+}
+function openSheet(act,d,n){
+  if(!H[d]||(act!=='delday'&&!H[d][n]))return;
+  sh={act,d,n,arm:false};
+  const del=$('shDel');del.classList.remove('arm');$('shMsg').textContent='';
+  if(act==='delday'){
+    $('shT').textContent=`Excluir o treino de ${fmtD(d)}?`;
+    $('shSub').textContent=`${wdOf(d)} · ${Object.keys(H[d]).length} exercício(s). Todos os registros deste dia serão apagados.`;
+    $('shF').hidden=true;$('shSave').hidden=true;del.textContent='Excluir dia inteiro';
+  }else{
+    const r=H[d][n];
+    $('shT').textContent=n;
+    $('shSub').textContent=`${wdOf(d)}, ${fmtD(d)}/${d.slice(0,4)}`;
+    $('shF').hidden=false;$('shSave').hidden=false;
+    $('shKg').value=kgOf(r)!=null?kgOf(r):'';$('shS').value=+r.s||0;$('shS').max=+r.n||0;$('shN').textContent=+r.n||0;
+    del.textContent='Excluir registro';
+    if(act==='del')armDel();
+  }
+  sheet.hidden=false;(act==='edit'?$('shKg'):del).focus();
+}
+function armDel(){sh.arm=true;const del=$('shDel');del.classList.add('arm');del.textContent='Confirmar exclusão';$('shMsg').textContent='Toque em Confirmar exclusão para apagar. Não dá para desfazer.'}
+const closeSheet=()=>{sheet.hidden=true;sh=null};
+function rerender(){if(cur)show(cur.id);else showHist()}
+$('shCancel').addEventListener('click',closeSheet);
+sheet.addEventListener('click',ev=>{if(ev.target===sheet)closeSheet()});
+$('shSave').addEventListener('click',()=>{
+  if(!sh)return;const r=H[sh.d]&&H[sh.d][sh.n];if(!r)return closeSheet();
+  r.kg=numOr($('shKg').value);
+  const sv=Math.round(numOr($('shS').value)||0);r.s=Math.max(0,Math.min(+r.n||0,sv));
+  if(Array.isArray(r.sets))delete r.sets;
+  syncWeek(sh.d,sh.n,r.s,r.d);tidy(sh.d,sh.n);saveH();closeSheet();rerender();
+});
+$('shDel').addEventListener('click',()=>{
+  if(!sh)return;
+  if(!sh.arm)return armDel();
+  const{d,n,act}=sh;
+  if(act==='delday'){for(const k in H[d])syncWeek(d,k,0,H[d][k].d);delete H[d]}
+  else if(H[d]&&H[d][n]){syncWeek(d,n,0,H[d][n].d);delete H[d][n];if(!Object.keys(H[d]).length)delete H[d]}
+  saveH();closeSheet();rerender();
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!sheet.hidden)closeSheet()});
 
 // ---- comemoração
 const win=document.getElementById('win'),cv=document.getElementById('conf');
